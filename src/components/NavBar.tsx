@@ -18,6 +18,8 @@ export default function Navbar() {
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/kisio-dev/' },
   ]
 
+  
+
   return (
     <nav className="fixed top-0 z-50 w-full border-b border-black/10 bg-[black]/5 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
@@ -35,7 +37,7 @@ export default function Navbar() {
             >
             {/* Logo */}
             <div className="rounded-full border border-transparent transition-all duration-300 group-hover:border-red-500 group-hover:shadow-[0_0_15px_rgba(239,68,68,0.25)]">
-              <Link to="/">
+              <Link to="/#home">
               <img
                 src="/kisio-logo.png"
                 alt="Kisio logo"

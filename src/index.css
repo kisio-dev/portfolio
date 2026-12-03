@@ -48,3 +48,210 @@ body {
   border-color: rgba(255, 0, 0, 0.45);
   box-shadow: 0 12px 40px rgba(237, 58, 58, 0.12);
 }
+
+
+.solar-system {
+  position: relative;
+  width: 580px;
+  height: 580px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+/* SOL CENTRAL */
+
+.sun {
+  position: absolute;
+  z-index: 20;
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  background: white;
+  border: 1px solid rgba(153, 27, 27, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 60px rgba(153, 27, 27, 0.12);
+}
+
+.sun img {
+  width: 65%;
+  height: 65%;
+  object-fit: contain;
+}
+
+/* ORBITAS */
+
+.orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1px solid rgba(120, 120, 120, 0.20);
+  border-radius: 50%;
+  translate: -50% -50%;
+
+  animation-name: solar-orbit;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+
+  pointer-events: none;
+  will-change: transform;
+}
+
+
+/* ETIQUETAS DE LOS PLANETAS */
+
+.planet {
+  pointer-events: auto;
+  cursor: pointer;
+  text-decoration: none;
+  z-index: 30;
+  position: absolute;
+  top: 0;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition:
+    scale 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.planet img {
+  width: 65%;
+  height: 65%;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  pointer-events: none;
+}
+
+.planet:hover,
+.planet:focus-visible {
+  scale: 1.45;
+  z-index: 50;
+  outline: none;
+}
+
+/* ETIQUETA */
+
+
+.planet-label {
+  position: absolute;
+
+  /* Coloca la etiqueta hacia afuera de la órbita */
+  left: 50%;
+  bottom: calc(100% + 14px);
+  top: auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+
+  padding: 8px 12px;
+
+  border: 1px solid var(--planet-color);
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.97);
+  color: var(--planet-color);
+
+  white-space: nowrap;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  z-index: 100;
+
+  /* Mantiene la etiqueta horizontal */
+  animation: counter-orbit var(--orbit-duration) linear infinite;
+  animation-delay: var(--orbit-delay);
+
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease;
+}
+
+.planet-label strong {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.planet-label small {
+  font-size: 10px;
+  color: #71717a;
+}
+
+.planet:hover .planet-label,
+.planet:focus-visible .planet-label {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Compensa la rotación de cada planeta */
+@keyframes counter-orbit {
+  from {
+    transform: translateX(-50%) rotate(0deg);
+  }
+
+  to {
+    transform: translateX(-50%) rotate(-360deg);
+  }
+}
+
+
+.planet:hover .planet-label,
+.planet:focus-visible .planet-label {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* MANTIENE EL TEXTO DERECHO */
+
+@keyframes counter-orbit {
+  from {
+    transform: translateX(-50%) rotate(0deg);
+  }
+
+  to {
+    transform: translateX(-50%) rotate(-360deg);
+  }
+}
+
+/* MOVIMIENTO ORBITAL */
+
+@keyframes solar-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit {
+    animation-play-state: paused;
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 640px) {
+  .solar-system {
+    transform: scale(0.65);
+    transform-origin: center;
+    margin: -100px 0;
+  }
+}

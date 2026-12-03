@@ -6,7 +6,7 @@ import {
   Gamepad2,
   Layers3,
 } from 'lucide-react'
-
+import SolarSystem from '../composables/SolarSystem.jsx'
 import { Link } from 'react-router-dom'
 
 const modules = [
@@ -55,7 +55,10 @@ export default function Home() {
         <div className="pointer-events-none absolute -right-40 top-10 h-[500px] w-[500px] rounded-full bg-orange-500/[0.07] blur-[130px]" />
 
         <div className="mx-auto w-full max-w-6xl">
-    
+
+           <div className="flex justify-center">
+    <SolarSystem />
+  </div>
           {/* TITLE */}
           <p className="mb-5 text-sm font-medium tracking-[0.3em] text-red-800">
            ECOSISTEMA KISIO 
